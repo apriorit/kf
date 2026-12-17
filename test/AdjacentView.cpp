@@ -9,7 +9,7 @@ SCENARIO("views::adjacent")
 
         WHEN("create adjacent view for 1 elements")
         {
-            auto view = arr | kf::views::adjacent<1>;
+            auto view = arr | std::views::adjacent<1>;
 
             THEN("view contains 4 tuples: (1)(2)(3)(4)")
             {
@@ -21,7 +21,7 @@ SCENARIO("views::adjacent")
 
         WHEN("create adjacent view for 2 elements")
         {
-            auto view = arr | kf::views::adjacent<2>;
+            auto view = arr | std::views::adjacent<2>;
 
             THEN("view contains 3 tuples: (1,2)(2,3)(3,4)")
             {
@@ -33,7 +33,7 @@ SCENARIO("views::adjacent")
 
         WHEN("create adjacent view for 3 elements")
         {
-            auto view = arr | kf::views::adjacent<3>;
+            auto view = arr | std::views::adjacent<3>;
 
             THEN("view contains 2 tuples: (1,2,3)(2,3,4)")
             {
@@ -45,7 +45,7 @@ SCENARIO("views::adjacent")
 
         WHEN("create adjacent view for 4 elements")
         {
-            auto view = arr | kf::views::adjacent<4>;
+            auto view = arr | std::views::adjacent<4>;
 
             THEN("view contains 1 tuple: (1,2,3,4)")
             {
@@ -65,7 +65,7 @@ SCENARIO("views::pairwise")
 
         WHEN("create pairwise view")
         {
-            auto view = arr | kf::views::pairwise;
+            auto view = arr | std::views::pairwise;
 
             THEN("view contains 4 pairs: (10,20)(20,30)(30,40)(40,50)")
             {
@@ -85,7 +85,7 @@ SCENARIO("views::adjacent edge cases")
 
         WHEN("create adjacent view for 1 element")
         {
-            auto view = arr | kf::views::adjacent<1>;
+            auto view = arr | std::views::adjacent<1>;
 
             THEN("view contains 1 tuple: (42)")
             {
@@ -102,7 +102,7 @@ SCENARIO("views::adjacent edge cases")
 
         WHEN("create adjacent view for 2 elements")
         {
-            auto view = arr | kf::views::adjacent<2>;
+            auto view = arr | std::views::adjacent<2>;
 
             THEN("view contains 1 tuple: (5,7)")
             {
@@ -114,7 +114,7 @@ SCENARIO("views::adjacent edge cases")
 
         WHEN("create pairwise view")
         {
-            auto view = arr | kf::views::pairwise;
+            auto view = arr | std::views::pairwise;
 
             THEN("view contains 1 pair: (5,7)")
             {
@@ -131,7 +131,7 @@ SCENARIO("views::adjacent edge cases")
 
         WHEN("create adjacent view for 3 elements")
         {
-            auto view = arr | kf::views::adjacent<3>;
+            auto view = arr | std::views::adjacent<3>;
 
             THEN("view is empty since window is larger than input")
             {
@@ -146,7 +146,7 @@ SCENARIO("views::adjacent edge cases")
 
         WHEN("create pairwise view")
         {
-            auto view = arr | kf::views::pairwise;
+            auto view = arr | std::views::pairwise;
 
             THEN("view is empty since window is larger than input")
             {
