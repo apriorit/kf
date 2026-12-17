@@ -4,7 +4,7 @@
 
 namespace kf
 {
-    namespace ranges
+    namespace backport::ranges
     {
         template<std::ranges::forward_range Range, size_t N> requires std::ranges::view<Range> && (N > 0) && std::ranges::common_range<Range>
         class adjacent_view : public std::ranges::view_interface<adjacent_view<Range, N>>
@@ -124,12 +124,17 @@ namespace kf
             }
         };
     }
-
-    namespace views
-    {
-        template<size_t N>
-        constexpr kf::ranges::adjacent_fn<N> adjacent;
-
-        inline constexpr kf::ranges::adjacent_fn<2> pairwise;
-    }
 }
+
+#if !defined(__cpp_lib_ranges_zip) // backport for older compilers
+
+// Placed into std::ranges::views (not kf::views) to keep `views::adjacent` unambiguous with `using namespace kf; using namespace std;`
+namespace std::ranges::views
+{
+    template<size_t N>
+    constexpr kf::backport::ranges::adjacent_fn<N> adjacent;
+
+    inline constexpr kf::backport::ranges::adjacent_fn<2> pairwise;
+}
+
+#endif
